@@ -597,8 +597,10 @@ static void exit_mm(void)
 	mm_released = mmput(mm);
 	if (test_thread_flag(TIF_MEMDIE))
 		exit_oom_victim();
+#ifdef TIF_MM_RELEASED
 	if (mm_released)
 		set_tsk_thread_flag(current, TIF_MM_RELEASED);
+#endif
 }
 
 static struct task_struct *find_alive_thread(struct task_struct *p)
